@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的海底作品集</title>
+  <script src="libraries/p5.min.js"></script>
+  <script src="libraries/p5.sound.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; overflow: hidden; background-color: #001220; }
+    canvas { display: block; }
+
+    /* Iframe 彈出層樣式 */
+    #portfolio-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none; /* 預設隱藏 */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    #iframe-wrapper {
+      width: 80%; height: 80%;
+      background: #fdfdfd;
+      border-radius: 10px;
+      border: 3px solid #48dbfb;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 20px rgba(72, 219, 251, 0.5);
+    }
+    iframe { width: 100%; height: 100%; border: none; }
+    #close-btn {
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: #2f3542;
+      color: white;
+      border: 1px solid #48dbfb;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="portfolio-overlay">
+    <div id="iframe-wrapper">
+      <iframe id="work-frame" src=""></iframe>
+    </div>
+    <button id="close-btn" onclick="closeWork()">關閉作品</button>
+  </div>
+  <script src="sketch.js"></script>
+</body>
+</html>
